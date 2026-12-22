@@ -52,8 +52,15 @@ jobs:
         run: .github/workflows/buf-format-check.sh
       - name: Check generated Protobuf
         run: .github/workflows/buf-generate-check.sh
-      - name: Check Protobuf compatibility
+      - name: Check webserver Protobuf compatibility
         if: github.event_name == 'pull_request'
         uses: bufbuild/buf-breaking-action@c57b3d842a5c3f3b454756ef65305a50a587c5ba # v1.1.4
         with:
-          against: 'https://github.com/${{ github.repository }}.git#branch=${{ github.base_ref }}'
+          input: grpc/protos
+          against: 'https://github.com/${{ github.repository }}.git#branch=${{ github.base_ref }},subdir=grpc/protos'
+      - name: Check indexserver Protobuf compatibility
+        if: github.event_name == 'pull_request'
+        uses: bufbuild/buf-breaking-action@c57b3d842a5c3f3b454756ef65305a50a587c5ba # v1.1.4
+        with:
+          input: cmd/zoekt-sourcegraph-indexserver/grpc/protos
+          against: 'https://github.com/${{ github.repository }}.git#branch=${{ github.base_ref }},subdir=cmd/zoekt-sourcegraph-indexserver/grpc/protos'
