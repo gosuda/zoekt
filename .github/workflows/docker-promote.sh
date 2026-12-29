@@ -94,7 +94,8 @@ for alias in "${aliases[@]}"; do
       break
     else
       status=$?
-      if grep -F "$source" "$errors" | grep -Eq ': (manifest unknown|not found)$'; then
+      matching_errors=$(grep -F "$source" "$errors" || true)
+      if grep -Eq ': (manifest unknown|not found)$' <<<"$matching_errors"; then
         printf 'The target %s has no published index yet.\n' "$target"
         continue
       fi
